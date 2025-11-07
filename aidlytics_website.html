@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidlytics - Insight. Strategy. Impact.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 8px 16px rgba(37,99,235,0.2);
+        }
+
+        .service-card h3 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .coming-soon {
+            background: #fef3c7;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .coming-soon h3 {
+            color: #d97706;
+            margin-bottom: 1rem;
+        }
+
+        /* Model */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .model-item {
+            text-align: center;
+            padding: 2rem;
+            background: #f0f9ff;
+            border-radius: 10px;
+        }
+
+        .model-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Goals */
+        .goals-list {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .goal-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2563eb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Aidlytics</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#model">Our Model</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <h1>Insight. Strategy. Impact.</h1>
+        <p>A values-driven social impact consultancy empowering changemakers through data-driven solutions.</p>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Aidlytics</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <h3>Who We Are</h3>
+                <p>Founded by postgraduate students and alumni from TISS, Aidlytics supports grassroots organisations, nonprofits, and CSR teams. We are not just consultants—we are collaborators, committed to bridging gaps in strategic, technical, and fundraising support for impactful organisations.</p>
+            </div>
+            <div class="about-card">
+                <h3>Why We Exist</h3>
+                <p>Many impactful organisations lack access to strategic, technical, and fundraising support. Grassroots changemakers often work in silos, under-resourced and under-recognised. We bridge this gap with affordable and data-driven support.</p>
+            </div>
+            <div class="about-card">
+                <h3>Our Vision</h3>
+                <p>To create a better world by supporting the changemakers who are making it happen, one project at a time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Strategy & Planning</h3>
+                <ul>
+                    <li>Programme strategy design</li>
+                    <li>Monitoring & Evaluation frameworks</li>
+                    <li>Needs & Impact Assessments</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Fundraising & Communication</h3>
+                <ul>
+                    <li>Fundraising strategy & CSR linkages</li>
+                    <li>Grant writing & donor communication</li>
+                    <li>Documentation & communication strategy</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Data & Analytics</h3>
+                <ul>
+                    <li>Data collection, cleaning, and analysis</li>
+                    <li>Data-driven decision support</li>
+                    <li>Impact measurement tools</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Organizational Development</h3>
+                <ul>
+                    <li>Systems and process optimization</li>
+                    <li>Team capacity building</li>
+                    <li>Strategic growth planning</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="coming-soon">
+            <h3>Coming Soon</h3>
+            <ul>
+                <li>Legal, Financial, and CSR Compliance</li>
+                <li>Training & Capacity Building Workshops</li>
+                <li>Internships, Courses, and Fellowships for students, early professionals, and grassroots staff</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Model Section -->
+    <section id="model">
+        <h2>Our Model of Work</h2>
+        <div class="model-grid">
+            <div class="model-item">
+                <div class="model-icon">🤝</div>
+                <h3>Partnership-Based</h3>
+                <p>Project and partnership engagements tailored to your needs</p>
+            </div>
+            <div class="model-item">
+                <div class="model-icon">🎯</div>
+                <h3>Customized Solutions</h3>
+                <p>Designed for your stage of growth and unique challenges</p>
+            </div>
+            <div class="model-item">
+                <div class="model-icon">💡</div>
+                <h3>Technical Support</h3>
+                <p>Expert guidance without the financial burden</p>
+            </div>
+            <div class="model-item">
+                <div class="model-icon">📊</div>
+                <h3>Data-Driven</h3>
+                <p>Evidence-based approaches for maximum impact</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section>
+        <h2>Our Goals</h2>
+        <div class="goals-list">
+            <div class="goal-item">
+                <strong>Empower Changemakers</strong> to align with industry standards and best practices
+            </div>
+            <div class="goal-item">
+                <strong>Leverage Data</strong> for meaningful programmatic decisions and impact measurement
+            </div>
+            <div class="goal-item">
+                <strong>Equip Emerging Leaders</strong> to build a sustainable and equitable tomorrow
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:info@aidlytics.com">info@aidlytics.com</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>Phone</h3>
+                <a href="tel:+911234567890">+91 123 456 7890</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Address</h3>
+                <p>Mumbai, Maharashtra, India</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🌐</div>
+                <h3>Social Media</h3>
+                <p>LinkedIn | Twitter | Facebook</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Aidlytics. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </footer>
+</body>
+</html>
